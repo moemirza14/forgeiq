@@ -29,3 +29,8 @@ __pycache__/
 # IDE
 .idea/
 .vscode/
+
+# Editor temporary files
+*.swp
+*.swo
+*.swn
