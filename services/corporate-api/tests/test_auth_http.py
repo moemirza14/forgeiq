@@ -2,7 +2,10 @@ import os
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
-BASE_URL = "http://127.0.0.1:8000"
+BASE_URL = os.getenv(
+    "CORPORATE_API_BASE_URL",
+    "http://127.0.0.1:8000",
+).rstrip("/")
 
 governance_key = os.environ["GOVERNANCE_API_KEY"]
 hr_key = os.environ["HR_API_KEY"]
@@ -44,7 +47,7 @@ for name, path, key, expected in tests:
     )
 
     try:
-        with urlopen(request, timeout=5) as response:
+        with urlopen(request, timeout=30) as response:
             actual = response.status
 
     except HTTPError as error:
