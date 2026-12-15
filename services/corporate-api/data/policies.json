@@ -1,0 +1,87 @@
+{
+  "organisation": "Meridian Capital",
+  "policy_version": "1.0.0",
+  "environment": "demo",
+  "policies": [
+    {
+      "id": "GOV-001",
+      "name": "Application ownership",
+      "category": "governance",
+      "severity": "high",
+      "enforcement": "mandatory",
+      "description": "Every application must have a registered and accountable employee owner."
+    },
+    {
+      "id": "GOV-002",
+      "name": "Employee authentication",
+      "category": "identity",
+      "severity": "critical",
+      "enforcement": "mandatory",
+      "description": "All internal applications must enforce authenticated employee access."
+    },
+    {
+      "id": "GOV-003",
+      "name": "Public access restriction",
+      "category": "security",
+      "severity": "critical",
+      "enforcement": "block",
+      "description": "Citizen-developed internal applications must not permit unauthenticated public access."
+    },
+    {
+      "id": "GOV-004",
+      "name": "Restricted trading systems",
+      "category": "data_access",
+      "severity": "critical",
+      "enforcement": "block",
+      "description": "Citizen-developed applications must not access restricted production trading systems."
+    },
+    {
+      "id": "GOV-005",
+      "name": "Confidential data review",
+      "category": "data_protection",
+      "severity": "high",
+      "enforcement": "human_approval",
+      "description": "Applications processing confidential corporate or employee data require authorised security and data-owner review."
+    },
+    {
+      "id": "GOV-006",
+      "name": "Approved integrations",
+      "category": "connectivity",
+      "severity": "high",
+      "enforcement": "mandatory",
+      "description": "Applications may only access approved corporate APIs using least-privilege permissions."
+    },
+    {
+      "id": "GOV-007",
+      "name": "Security validation",
+      "category": "application_security",
+      "severity": "critical",
+      "enforcement": "mandatory",
+      "description": "Verified security scan results must satisfy corporate security requirements for the submitted code version."
+    },
+    {
+      "id": "GOV-008",
+      "name": "Version-controlled deployment",
+      "category": "deployment",
+      "severity": "critical",
+      "enforcement": "mandatory",
+      "description": "Only the specific Git commit that has been reviewed and approved may be deployed."
+    },
+    {
+      "id": "GOV-009",
+      "name": "Approved AI models",
+      "category": "ai_governance",
+      "severity": "high",
+      "enforcement": "mandatory",
+      "description": "Applications using artificial intelligence must use approved models and comply with corporate data-handling requirements."
+    },
+    {
+      "id": "GOV-010",
+      "name": "Auditability",
+      "category": "compliance",
+      "severity": "high",
+      "enforcement": "mandatory",
+      "description": "Application assessments, approvals and deployment decisions must be recorded in an audit trail."
+    }
+  ]
+}

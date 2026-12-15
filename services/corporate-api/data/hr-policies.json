@@ -1,0 +1,57 @@
+{
+  "organisation": "Meridian Capital",
+  "department": "Human Resources",
+  "classification": "Internal",
+  "environment": "demo",
+  "policy_version": "1.0.0",
+  "policies": [
+    {
+      "id": "HR-001",
+      "title": "Annual Leave",
+      "category": "Benefits",
+      "summary": "Employees receive 28 days of annual leave, excluding public holidays.",
+      "details": "Annual leave requests must be submitted through the HR portal and approved by the employee's line manager.",
+      "owner": "Human Resources"
+    },
+    {
+      "id": "HR-002",
+      "title": "Hybrid Working",
+      "category": "Workplace",
+      "summary": "Employees may work remotely up to two days per week.",
+      "details": "Remote working arrangements require line manager approval and the use of approved corporate devices.",
+      "owner": "Human Resources"
+    },
+    {
+      "id": "HR-003",
+      "title": "Employee Onboarding",
+      "category": "Onboarding",
+      "summary": "New employees must complete mandatory onboarding and compliance training.",
+      "details": "Onboarding includes information security, financial compliance, corporate systems access and departmental induction.",
+      "owner": "People Operations"
+    },
+    {
+      "id": "HR-004",
+      "title": "Learning and Development",
+      "category": "Development",
+      "summary": "Employees have an annual professional development allowance of GBP 1500.",
+      "details": "Training courses, professional certifications and conferences require prior approval.",
+      "owner": "Learning and Development"
+    },
+    {
+      "id": "HR-005",
+      "title": "Business Expenses",
+      "category": "Finance",
+      "summary": "Reasonable business expenses are reimbursable under corporate policy.",
+      "details": "Employees must submit receipts and expense claims within 30 days.",
+      "owner": "Finance Operations"
+    },
+    {
+      "id": "HR-006",
+      "title": "Information Security",
+      "category": "Compliance",
+      "summary": "Employees must protect corporate information and use approved technology services.",
+      "details": "Confidential information must not be shared with unapproved external systems. Employee-developed applications must follow corporate governance policies.",
+      "owner": "Information Security"
+    }
+  ]
+}

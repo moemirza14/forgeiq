@@ -1,0 +1,48 @@
+{
+  "organisation": "Meridian Capital",
+  "catalogue_version": "1.0.0",
+  "environment": "demo",
+  "default_model": "openai/gpt-5-mini",
+  "gateway": "Vercel AI Gateway",
+  "default_policy": "deny",
+  "models": [
+    {
+      "id": "openai/gpt-5-mini",
+      "name": "GPT-5 mini",
+      "provider": "OpenAI",
+      "status": "approved",
+      "allowed_classifications": [
+        "Internal"
+      ],
+      "allowed_use_cases": [
+        "governance_assessment",
+        "summarisation",
+        "internal_assistant"
+      ],
+      "description": "Default model for routine governance assessments and internal productivity applications."
+    },
+    {
+      "id": "anthropic/claude-sonnet-5",
+      "name": "Claude Sonnet 5",
+      "provider": "Anthropic",
+      "status": "approved",
+      "allowed_classifications": [
+        "Internal"
+      ],
+      "allowed_use_cases": [
+        "governance_assessment",
+        "document_analysis",
+        "internal_assistant"
+      ],
+      "description": "Alternative approved model for more complex reasoning and document analysis."
+    }
+  ],
+  "restrictions": [
+    "Unlisted models are prohibited.",
+    "Restricted corporate data must not be submitted to AI models.",
+    "Confidential data requires separate model and provider approval.",
+    "AI Gateway credentials must remain server-side.",
+    "Model fallback must respect the approved model catalogue.",
+    "Only synthetic data may be used in this demonstration."
+  ]
+}

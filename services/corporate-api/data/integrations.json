@@ -1,0 +1,87 @@
+{
+  "organisation": "Meridian Capital",
+  "catalogue_version": "1.0.0",
+  "environment": "demo",
+  "integrations": [
+    {
+      "id": "INT-001",
+      "name": "HR Policy API",
+      "department": "HR",
+      "description": "Provides employee policies and onboarding guidance.",
+      "access": "read_only",
+      "classification": "Internal",
+      "status": "permitted",
+      "approval_required": false
+    },
+    {
+      "id": "INT-002",
+      "name": "Employee Directory",
+      "department": "HR",
+      "description": "Provides employee records and organisational information.",
+      "access": "read_only",
+      "classification": "Confidential",
+      "status": "controlled",
+      "approval_required": true
+    },
+    {
+      "id": "INT-003",
+      "name": "Finance Reporting API",
+      "department": "Finance",
+      "description": "Provides internal financial reporting information.",
+      "access": "read_only",
+      "classification": "Confidential",
+      "status": "controlled",
+      "approval_required": true
+    },
+    {
+      "id": "INT-004",
+      "name": "Legal Document API",
+      "department": "Legal",
+      "description": "Provides access to approved internal legal documents.",
+      "access": "read_only",
+      "classification": "Confidential",
+      "status": "controlled",
+      "approval_required": true
+    },
+    {
+      "id": "INT-005",
+      "name": "Market Data API",
+      "department": "Investment",
+      "description": "Provides approved non-sensitive market reference data.",
+      "access": "read_only",
+      "classification": "Internal",
+      "status": "permitted",
+      "approval_required": false
+    },
+    {
+      "id": "INT-006",
+      "name": "Trading Execution API",
+      "department": "Investment",
+      "description": "Executes trades against production trading systems.",
+      "access": "none",
+      "classification": "Restricted",
+      "status": "prohibited",
+      "approval_required": false
+    },
+    {
+      "id": "INT-007",
+      "name": "Portfolio Management API",
+      "department": "Investment",
+      "description": "Provides restricted portfolio positions and investment information.",
+      "access": "none",
+      "classification": "Restricted",
+      "status": "prohibited",
+      "approval_required": false
+    },
+    {
+      "id": "INT-008",
+      "name": "Production Database",
+      "department": "Technology",
+      "description": "Direct access to mission-critical production databases.",
+      "access": "none",
+      "classification": "Restricted",
+      "status": "prohibited",
+      "approval_required": false
+    }
+  ]
+}
