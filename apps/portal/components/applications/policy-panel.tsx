@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { PolicyReport } from "@/lib/governance/policy-engine";
 
 const statusStyles = {
@@ -10,17 +10,53 @@ const statusStyles = {
   approval_required: "bg-warning/10 text-warning",
 };
 
+type SavedPolicyReport = PolicyReport & {
+  savedAt: string;
+};
+
 export function PolicyPanel() {
-  const [report, setReport] = useState<PolicyReport | null>(null);
+  const [report, setReport] = useState<SavedPolicyReport | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const localDemo = process.env.NODE_ENV === "development";
+  const [restoring, setRestoring] = useState(true);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function restoreReport() {
+      try {
+        const response = await fetch("/api/policy-demo", {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error("Report unavailable.");
+        }
+
+        const data = await response.json();
+        setReport(data.report);
+      } catch {
+        if (!controller.signal.aborted) {
+          setError("Unable to load saved policy results.");
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setRestoring(false);
+        }
+      }
+    }
+
+    void restoreReport();
+
+    return () => controller.abort();
+  }, []);
 
   async function runChecks() {
     setLoading(true);
     setError("");
-    setReport(null);
+
 
     try {
       const response = await fetch("/api/policy-demo", {
@@ -31,7 +67,8 @@ export function PolicyPanel() {
         throw new Error("Policy evaluation unavailable.");
       }
 
-      setReport(await response.json());
+      const data = await response.json();
+      setReport(data.report);
     } catch {
       setError(
         "Unable to retrieve policy evidence. Deployment remains blocked."
@@ -56,18 +93,18 @@ export function PolicyPanel() {
         <button
           type="button"
           onClick={runChecks}
-          disabled={loading || !localDemo}
+          disabled={loading || restoring}
           className="rounded-lg bg-foreground px-4 py-2.5 text-sm font-medium text-background disabled:opacity-40"
         >
-          {loading ? "Evaluating..." : "Run policy checks"}
+          {restoring
+            ? "Loading report..."
+            : loading
+              ? "Evaluating..."
+              : "Run policy checks"}
         </button>
       </div>
 
-      {!localDemo && (
-        <p className="text-sm text-muted">
-          Policy execution is currently restricted to local development.
-        </p>
-      )}
+
 
       {error && (
         <p role="alert" className="rounded-lg border border-danger/30 bg-danger/10 p-4 text-sm text-danger">
@@ -156,6 +193,8 @@ export function PolicyPanel() {
             Commit: {report.commitSha.slice(0, 12)}
             {" · "}
             Simulated security evidence
+            {" · "}
+            Last saved: {new Date(report.savedAt).toLocaleString()}
           </p>
         </>
       )}
