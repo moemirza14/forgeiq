@@ -2,32 +2,19 @@ import { timingSafeEqual } from "node:crypto";
 import { connection } from "next/server";
 
 import {
-  getCorporatePolicies,
-  getApprovedIntegrations,
-  getApprovedModels,
-  getSecurityScan,
-} from "@/lib/corporate-api";
+  collectGovernanceEvidence,
+} from "@/lib/governance/evidence";
 
-function countRecords(data: unknown, field: string): number {
-  if (
-    typeof data !== "object" ||
-    data === null ||
-    !Object.hasOwn(data, field)
-  ) {
-    throw new Error("Unexpected corporate API response.");
-  }
-
-  const records = (data as Record<string, unknown>)[field];
-
-  if (!Array.isArray(records)) {
-    throw new Error("Unexpected corporate catalogue format.");
-  }
-
-  return records.length;
-}
+import {
+  resolveApprovedModel,
+} from "@/lib/governance/schemas";
 
 export async function GET(request: Request) {
   await connection();
+
+  const headers = {
+    "Cache-Control": "no-store",
+  };
 
   const expected = process.env.INTEGRATION_CHECK_KEY;
   const supplied = request.headers.get("x-diagnostic-key");
@@ -36,39 +23,29 @@ export async function GET(request: Request) {
     !expected ||
     !supplied ||
     Buffer.byteLength(expected) !== Buffer.byteLength(supplied) ||
-    !timingSafeEqual(Buffer.from(expected), Buffer.from(supplied))
+    !timingSafeEqual(
+      Buffer.from(expected),
+      Buffer.from(supplied)
+    )
   ) {
     return Response.json(
       { message: "Unauthorised diagnostic request." },
-      {
-        status: 401,
-        headers: { "Cache-Control": "no-store" },
-      }
+      { status: 401, headers }
     );
   }
 
   const start = performance.now();
 
-  const headers = {
-    "Cache-Control": "no-store",
-  };
-
   try {
-    const [policies, integrations, models, evidence] =
-      await Promise.all([
-        getCorporatePolicies(),
-        getApprovedIntegrations(),
-        getApprovedModels(),
-        getSecurityScan("APP-002", "2".repeat(40)),
-      ]);
+    const evidence = await collectGovernanceEvidence(
+      "APP-002",
+      "2".repeat(40)
+    );
 
-    if (
-      typeof evidence !== "object" ||
-      evidence === null ||
-      !Object.hasOwn(evidence, "scan")
-    ) {
-      throw new Error("Unexpected security evidence format.");
-    }
+    const model = resolveApprovedModel(
+      evidence.models,
+      "Internal"
+    );
 
     return Response.json(
       {
@@ -76,26 +53,41 @@ export async function GET(request: Request) {
         service: "meridian-corporate-api",
         environment: "demo",
         catalogues: {
-          policies: countRecords(policies, "policies"),
-          integrations: countRecords(
-            integrations,
-            "integrations"
-          ),
-          approvedModels: countRecords(models, "models"),
+          policies: evidence.policies.policies.length,
+          integrations:
+            evidence.integrations.integrations.length,
+          approvedModels: evidence.models.models.filter(
+            model => model.status === "approved"
+          ).length,
         },
         securityEvidenceRetrieved: true,
-        latencyMs: Math.round(performance.now() - start),
+        securityEvidenceSimulated:
+          evidence.security.simulated,
+        schemaValidation: "passed",
+        evidenceIntegrity: "passed",
+        modelGovernance: {
+          status: "authorised",
+          model: model.catalogueId,
+          catalogueVersion:
+            evidence.models.catalogue_version,
+        },
+        latencyMs: Math.round(
+          performance.now() - start
+        ),
         checkedAt: new Date().toISOString(),
       },
       { headers }
     );
   } catch {
-    console.error("Corporate API integration check failed.");
+    console.error(
+      "Corporate evidence or model validation failed."
+    );
 
     return Response.json(
       {
         status: "unavailable",
-        message: "Corporate API integration check failed.",
+        message:
+          "Corporate evidence or model validation failed.",
       },
       { status: 503, headers }
     );

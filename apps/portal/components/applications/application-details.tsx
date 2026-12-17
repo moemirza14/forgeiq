@@ -1,3 +1,4 @@
+import { AssessmentPanel } from "./assessment-panel";
 import type { Application } from "@/lib/applications";
 
 export function ApplicationDetails({
@@ -113,10 +114,14 @@ export function ApplicationDetails({
           ForgeIQ governance engine.
         </p>
 
-        <div className="mt-4 rounded-md border border-border p-3 text-xs text-muted">
-          AI governance integration not yet connected.
-          Current classifications are demonstration data.
-        </div>
+        {application.id === "APP-002" ? (
+          <AssessmentPanel />
+        ) : (
+          <div className="mt-4 rounded-md border border-border p-3 text-xs text-muted">
+            Live assessment is currently available for
+            the PeopleAssist demonstration application.
+          </div>
+        )}
       </div>
     </section>
   );

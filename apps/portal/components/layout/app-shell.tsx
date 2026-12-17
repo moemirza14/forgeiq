@@ -92,7 +92,7 @@ export function AppShell({
           </span>
         </header>
 
-        <main className="mx-auto max-w-7xl p-6 lg:p-8">
+        <main className="w-full max-w-[1600px] p-6 lg:p-8">
           {children}
         </main>
       </div>
