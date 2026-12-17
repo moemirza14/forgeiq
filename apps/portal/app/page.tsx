@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { getCurrentProfile } from "@/lib/supabase/profile";
 import { AppShell } from "@/components/layout/app-shell";
 import { DashboardWorkspace } from "@/components/dashboard/dashboard-workspace";
-import { applications } from "@/lib/applications";
+import { listApplications } from "@/lib/supabase/applications";
 
 export default function Home() {
   return (
@@ -23,11 +23,21 @@ async function AuthenticatedDashboard() {
     redirect("/login");
   }
 
+  const applications = await listApplications();
+
   return (
     <AppShell profile={profile}>
       <div className="space-y-8">
         <DashboardWorkspace
           initialApplications={applications}
+          registrationIdentity={
+            profile.role === "citizen_developer"
+              ? {
+                  name: profile.full_name,
+                  department: profile.department,
+                }
+              : null
+          }
         />
 
         <section className="rounded-xl border border-border bg-surface p-6">

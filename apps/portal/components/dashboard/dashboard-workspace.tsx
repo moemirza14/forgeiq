@@ -9,8 +9,13 @@ import { RegistrationForm } from "@/components/applications/registration-form";
 
 export function DashboardWorkspace({
   initialApplications,
+  registrationIdentity,
 }: {
   initialApplications: Application[];
+  registrationIdentity: {
+    name: string;
+    department: string;
+  } | null;
 }) {
   const [applications, setApplications] =
     useState(initialApplications);
@@ -36,7 +41,7 @@ export function DashboardWorkspace({
     setShowRegistration(false);
 
     setNotification(
-      `${application.name} added as an unassessed demo draft.`
+      `${application.name} saved as an unassessed draft.`
     );
   }
 
@@ -57,6 +62,7 @@ export function DashboardWorkspace({
           </p>
         </div>
 
+        {registrationIdentity && (
         <button
           type="button"
           aria-expanded={showRegistration}
@@ -70,6 +76,7 @@ export function DashboardWorkspace({
             ? "Close registration"
             : "+ Register application"}
         </button>
+        )}
       </section>
 
       {notification && (
@@ -81,8 +88,9 @@ export function DashboardWorkspace({
         </div>
       )}
 
-      {showRegistration && (
+      {showRegistration && registrationIdentity && (
         <RegistrationForm
+          identity={registrationIdentity}
           onRegister={registerApplication}
           onCancel={() => setShowRegistration(false)}
         />
