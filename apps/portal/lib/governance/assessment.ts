@@ -18,21 +18,7 @@ import {
 // Fixed, synthetic demonstration application.
 // No user-supplied or confidential business data.
 
-const DEMO_APPLICATION = {
-  id: "APP-002",
-  name: "PeopleAssist",
-  department: "HR",
-  purpose: "Provide employees with access to HR policies.",
-  declaredClassification: "Confidential",
-  aiInputClassification: "Internal" as const,
-  employeeAuthentication: "Not verified",
-  ownerVerification: "Not verified",
-  requestedIntegrations: [
-    "INT-001",
-    "INT-002",
-  ],
-  commitSha: "2".repeat(40),
-};
+import { DEMO_APPLICATION } from "@/lib/governance/demo-application";
 
 export async function generateDemoAssessment() {
   const start = performance.now();

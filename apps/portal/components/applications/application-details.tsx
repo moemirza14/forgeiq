@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AssessmentPanel } from "./assessment-panel";
+import { PolicyPanel } from "./policy-panel";
 import type { Application } from "@/lib/applications";
 
 const tabs = [
@@ -135,12 +136,15 @@ export function ApplicationDetails({
           )}
         </div>
 
-        {activeTab === "Policies" && (
-          <PendingSection
-            title="Policy compliance"
-            description="Deterministic policy checks will evaluate mandatory corporate security and governance requirements."
-          />
-        )}
+        <div hidden={activeTab !== "Policies"}>
+          {application.id === "APP-002" ? (
+            <PolicyPanel />
+          ) : (
+            <p className="text-sm text-muted">
+              Policy checks are currently available for PeopleAssist.
+            </p>
+          )}
+        </div>
 
         {activeTab === "Approvals" && (
           <PendingSection
