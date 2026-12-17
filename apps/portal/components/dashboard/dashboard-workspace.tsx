@@ -100,6 +100,7 @@ export function DashboardWorkspace({
 
       {selectedApplication && (
         <ApplicationDetails
+          key={selectedApplication.id}
           application={selectedApplication}
           onClose={() => setSelectedApplicationId(null)}
         />

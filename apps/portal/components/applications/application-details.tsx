@@ -1,5 +1,18 @@
+"use client";
+
+import { useState } from "react";
 import { AssessmentPanel } from "./assessment-panel";
 import type { Application } from "@/lib/applications";
+
+const tabs = [
+  "Overview",
+  "Assessment",
+  "Policies",
+  "Approvals",
+  "Deployments",
+] as const;
+
+type Tab = (typeof tabs)[number];
 
 export function ApplicationDetails({
   application,
@@ -8,51 +21,39 @@ export function ApplicationDetails({
   application: Application;
   onClose: () => void;
 }) {
+  const [activeTab, setActiveTab] =
+    useState<Tab>("Overview");
+
   const details = [
+    { label: "Application ID", value: application.id },
+    { label: "Application owner", value: application.owner },
+    { label: "Department", value: application.department },
+    { label: "Framework", value: application.framework },
     {
-      label: "Application ID",
-      value: application.id,
-    },
-    {
-      label: "Application owner",
-      value: application.owner,
-    },
-    {
-      label: "Department",
-      value: application.department,
-    },
-    {
-      label: "Framework",
-      value: application.framework,
-    },
-    {
-      label: "Declared data classification",
+      label: "Data classification",
       value: application.dataClassification,
     },
-    {
-      label: "Risk level",
-      value: application.risk,
-    },
+    { label: "Risk level", value: application.risk },
   ];
 
   return (
     <section
       aria-label="Application details"
-      className="rounded-xl border border-border bg-surface p-6"
+      className="overflow-hidden rounded-xl border border-border bg-surface"
     >
-      <div className="flex items-start justify-between gap-4">
+      <header className="flex items-start justify-between gap-4 p-6">
         <div>
-          <p className="mb-2 text-xs font-medium tracking-wider text-muted">
-            APPLICATION DETAILS
-          </p>
+          <div className="mb-2 font-mono text-xs text-muted">
+            {application.id} / {application.department}
+          </div>
 
           <h2 className="text-2xl font-semibold tracking-tight">
             {application.name}
           </h2>
 
-          <p className="mt-1 text-sm capitalize text-muted">
+          <span className="mt-3 inline-flex rounded-full border border-border bg-background px-3 py-1 text-xs capitalize">
             {application.status.replaceAll("_", " ")}
-          </p>
+          </span>
         </div>
 
         <button
@@ -62,67 +63,123 @@ export function ApplicationDetails({
         >
           Close
         </button>
-      </div>
+      </header>
 
-      <dl className="mt-6 grid gap-6 border-y border-border py-6 sm:grid-cols-2 lg:grid-cols-3">
-        {details.map((detail) => (
-          <div key={detail.label}>
-            <dt className="text-xs text-muted">
-              {detail.label}
-            </dt>
-
-            <dd className="mt-1 text-sm font-medium">
-              {detail.value}
-            </dd>
-          </div>
+      <div
+        role="group"
+        aria-label="Application sections"
+        className="flex overflow-x-auto border-y border-border px-6"
+      >
+        {tabs.map((tab) => (
+          <button
+            key={tab}
+            type="button"
+            aria-pressed={activeTab === tab}
+            onClick={() => setActiveTab(tab)}
+            className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors ${
+              activeTab === tab
+                ? "border-foreground text-foreground"
+                : "border-transparent text-muted hover:text-foreground"
+            }`}
+          >
+            {tab}
+          </button>
         ))}
-      </dl>
-
-      <div className="mt-6">
-        <h3 className="text-sm font-semibold">
-          Business purpose
-        </h3>
-
-        <p className="mt-2 text-sm leading-6 text-muted">
-          {application.description}
-        </p>
       </div>
 
-      <div className="mt-6">
-        <h3 className="text-sm font-semibold">
-          Source repository
-        </h3>
+      <div className="p-6">
 
-        <p className="mt-2 break-all font-mono text-xs text-muted">
-          {application.repository ??
-            "Not provided in demonstration fixture"}
-        </p>
-      </div>
+        <div hidden={activeTab !== "Overview"}>
+          <h3 className="mb-4 text-lg font-semibold">
+            Application information
+          </h3>
 
-      <div className="mt-6 rounded-lg border border-border bg-background p-5">
-        <p className="text-xs font-medium tracking-wider text-muted">
-          GOVERNANCE
-        </p>
+          <dl className="grid gap-6 rounded-lg border border-border bg-background p-5 sm:grid-cols-2 lg:grid-cols-3">
+            {details.map((detail) => (
+              <div key={detail.label}>
+                <dt className="text-xs text-muted">
+                  {detail.label}
+                </dt>
+                <dd className="mt-1 text-sm font-medium">
+                  {detail.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
 
-        <h3 className="mt-2 font-semibold">
-          Application assessment
-        </h3>
+          <h3 className="mt-6 text-sm font-semibold">
+            Business purpose
+          </h3>
 
-        <p className="mt-2 text-sm leading-6 text-muted">
-          Corporate policies, security evidence and approval
-          requirements will be evaluated through the
-          ForgeIQ governance engine.
-        </p>
+          <p className="mt-2 text-sm leading-6 text-muted">
+            {application.description}
+          </p>
 
-        {application.id === "APP-002" ? (
-          <AssessmentPanel />
-        ) : (
-          <div className="mt-4 rounded-md border border-border p-3 text-xs text-muted">
-            Live assessment is currently available for
-            the PeopleAssist demonstration application.
-          </div>
+          <h3 className="mt-6 text-sm font-semibold">
+            Source repository
+          </h3>
+
+          <p className="mt-2 break-all font-mono text-xs text-muted">
+            {application.repository ?? "Not provided"}
+          </p>
+        </div>
+
+        <div hidden={activeTab !== "Assessment"}>
+          {application.id === "APP-002" ? (
+            <AssessmentPanel />
+          ) : (
+            <p className="rounded-lg border border-border p-5 text-sm text-muted">
+              Live assessment is currently available for
+              the PeopleAssist demonstration application.
+            </p>
+          )}
+        </div>
+
+        {activeTab === "Policies" && (
+          <PendingSection
+            title="Policy compliance"
+            description="Deterministic policy checks will evaluate mandatory corporate security and governance requirements."
+          />
+        )}
+
+        {activeTab === "Approvals" && (
+          <PendingSection
+            title="Approval workflow"
+            description="Required business and security approvals will be managed here before deployment."
+          />
+        )}
+
+        {activeTab === "Deployments" && (
+          <PendingSection
+            title="Deployment management"
+            description="Approved application versions and their deployment history will appear here."
+          />
         )}
       </div>
     </section>
+  );
+}
+
+function PendingSection({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="rounded-lg border border-border bg-background p-8">
+      <span className="text-xs text-muted">
+        Not yet implemented
+      </span>
+
+      <h3 className="mt-2 text-lg font-semibold">
+        {title}
+      </h3>
+
+      <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
+        {description}
+      </p>
+    </div>
   );
 }
