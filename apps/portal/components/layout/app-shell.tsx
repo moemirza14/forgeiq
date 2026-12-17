@@ -1,3 +1,4 @@
+import { signOut } from "@/app/login/actions";
 import type { ReactNode } from "react";
 
 const navigation = [
@@ -11,8 +12,14 @@ const navigation = [
 
 export function AppShell({
   children,
+  profile,
 }: {
   children: ReactNode;
+  profile: {
+    full_name: string;
+    department: string;
+    role: string;
+  };
 }) {
   return (
     <div className="min-h-screen bg-background text-foreground lg:flex">
@@ -87,9 +94,19 @@ export function AppShell({
             </span>
           </div>
 
-          <span className="rounded-full border border-border px-3 py-1 text-xs text-muted">
-            Demo environment
-          </span>
+          <div className="flex items-center gap-4">
+            <div className="text-right">
+              <p className="text-sm font-medium">{profile.full_name}</p>
+              <p className="text-xs capitalize text-muted">
+                {profile.role.replaceAll("_", " ")}
+              </p>
+            </div>
+            <form action={signOut}>
+              <button type="submit" className="rounded-lg border border-border px-3 py-2 text-xs hover:bg-surface-hover">
+                Sign out
+              </button>
+            </form>
+          </div>
         </header>
 
         <main className="w-full max-w-[1600px] p-6 lg:p-8">

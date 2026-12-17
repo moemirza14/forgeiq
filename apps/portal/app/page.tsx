@@ -1,10 +1,30 @@
+import { connection } from "next/server";
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { getCurrentProfile } from "@/lib/supabase/profile";
 import { AppShell } from "@/components/layout/app-shell";
 import { DashboardWorkspace } from "@/components/dashboard/dashboard-workspace";
 import { applications } from "@/lib/applications";
 
 export default function Home() {
   return (
-    <AppShell>
+    <Suspense fallback={<p className="p-8">Verifying employee session...</p>}>
+      <AuthenticatedDashboard />
+    </Suspense>
+  );
+}
+
+async function AuthenticatedDashboard() {
+  await connection();
+
+  const profile = await getCurrentProfile();
+
+  if (!profile) {
+    redirect("/login");
+  }
+
+  return (
+    <AppShell profile={profile}>
       <div className="space-y-8">
         <DashboardWorkspace
           initialApplications={applications}
