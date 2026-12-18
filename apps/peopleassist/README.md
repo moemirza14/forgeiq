@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PeopleAssist
 
-## Getting Started
+An AI-powered employee HR policy assistant for
+Meridian Capital, a fictional financial services organisation.
 
-First, run the development server:
+## Business problem
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Employees depend on HR teams to answer repetitive policy
+and onboarding questions.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+PeopleAssist enables self-service access to corporate
+policy information through a governed AI application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js: application and server-side API
+- Vercel Fluid Compute: application hosting
+- Vercel AI SDK: tool calling and streaming
+- Vercel AI Gateway: model access and usage visibility
+- Supabase: demonstration employee authentication
+- Corporate API on Render: authoritative HR policies
 
-## Learn More
+## Models
 
-To learn more about Next.js, take a look at the following resources:
+- Primary: google/gemini-2.5-flash-lite
+- Alternative: amazon/nova-micro
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+One configured model is used per question.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Local development
 
-## Deploy on Vercel
+Install dependencies:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+    npm ci
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Configure the variables listed in .env.example.
+
+Start the application:
+
+    npm run dev -- --hostname 127.0.0.1 --port 3002
+
+## Deployment
+
+Vercel project: forgeiq-peopleassist
+
+Root directory: apps/peopleassist
+
+Production branch: pivot/peopleassist
+
+Production AI Gateway authentication is configured
+to use Vercel OIDC rather than a static Gateway API key.
+
+## Security and limitations
+
+- Authorized employee sessions required.
+- HR API credentials remain server-side.
+- Corporate policy evidence is validated before inference.
+- Synthetic demonstration data only.
+- AI responses require accuracy evaluation.
+- Enterprise SSO is a proposed production capability.
+- Preview and production currently share demo backend services.
