@@ -23,6 +23,14 @@ const suggestions = [
     title: "Learning and development",
     question: "What is my annual learning allowance?",
   },
+  {
+    title: "Business expenses",
+    question: "How do I claim business expenses?",
+  },
+  {
+    title: "Information security",
+    question: "What are our corporate information security requirements?",
+  },
 ];
 
 export function PeopleAssist({ employeeName }: { employeeName: string }) {
